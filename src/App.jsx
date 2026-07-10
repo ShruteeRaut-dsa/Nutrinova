@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import OdishaMapDashboard from './pages/OdishaMapDashboard';
 import About from './pages/About';
 import Programs from './pages/Programs';
 import Impact from './pages/Impact';
@@ -64,6 +65,7 @@ function AppContent() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+            <Route path="/odisha" element={<PageWrapper><OdishaMapDashboard /></PageWrapper>} />
             <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
             <Route path="/what-we-do" element={<PageWrapper><Programs /></PageWrapper>} />
             <Route path="/what-we-do/nutrition-basket" element={<PageWrapper><NutritionBasket /></PageWrapper>} />
