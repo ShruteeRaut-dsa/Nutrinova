@@ -14,6 +14,8 @@ import NutritionBasket from './pages/NutritionBasket';
 import AnganwadiTraining from './pages/AnganwadiTraining';
 import AIAnganwadi from './pages/AIAnganwadi';
 import Dashboard from './pages/Dashboard';
+import { LanguageProvider } from './context/LanguageContext';
+
 
 // ScrollToTop helper to reset viewport coordinates on route switch and support anchor scrolls
 function ScrollToTop() {
@@ -53,12 +55,13 @@ function PageWrapper({ children }) {
 
 function AppContent() {
   const location = useLocation();
+  const isDashboard = location.pathname === '/dashboard';
   
   return (
     <>
       <ScrollToTop />
       {/* Premium Navigation Header */}
-      <Navbar />
+      {!isDashboard && <Navbar />}
 
       {/* Main Content Layout */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
@@ -80,16 +83,18 @@ function AppContent() {
       </div>
 
       {/* Premium Footer */}
-      <Footer />
+      {!isDashboard && <Footer />}
     </>
   );
 }
 
 export default function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <LanguageProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </LanguageProvider>
   );
 }
 
