@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
@@ -12,7 +12,7 @@ const HIGHLIGHTED_DISTRICTS = [
   { name: 'Balangir', label: 'Balangir', x: 180.1, y: 222.9, color: '#f9a825' }
 ];
 
-export default function OdishaMapDashboard() {
+export default function OdishaMapDashboard({ onBackToIndia, isHomePage = false }) {
   const navigate = useNavigate();
   const [selectedDistrict, setSelectedDistrict] = useState(null);
   const [hoveredDistrict, setHoveredDistrict] = useState(null);
@@ -32,20 +32,25 @@ export default function OdishaMapDashboard() {
   };
 
   const handleBackToIndia = () => {
-    navigate('/');
+    if (onBackToIndia) {
+      onBackToIndia();
+    } else {
+      navigate('/');
+    }
   };
 
   return (
     <div style={{
-      minHeight: '100vh',
+      minHeight: isHomePage ? 'auto' : '100vh',
       background: 'lightseagreen',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
-      justifyContent: 'center',
+      justifyContent: isHomePage ? 'flex-start' : 'center',
       fontFamily: "'Rajdhani', sans-serif",
       padding: 24,
-      paddingTop: 110,
+      paddingTop: isHomePage ? 40 : 110,
+      paddingBottom: isHomePage ? 40 : 24,
       overflow: 'hidden',
     }}>
       {/* Header */}

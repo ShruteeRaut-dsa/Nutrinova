@@ -358,7 +358,24 @@ export default function NutritionBasket() {
       </section>
 
       {/* 4. CLINICAL BASKET COMPONENTS DETAIL */}
-      <section style={{ backgroundColor: 'var(--bg-secondary)', padding: '80px 0', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)', marginBottom: '80px' }}>
+      <section style={{
+        backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), url("/veg.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed',
+        minHeight: '100vh',
+        width: '100%',
+        padding: '80px 0',
+        margin: 0,
+        marginTop: '-80px',
+        border: 'none',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        boxSizing: 'border-box',
+        position: 'relative'
+      }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '50px' }}>
             <span style={{ color: 'var(--color-emerald)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>CLINICALLY DRAFTED INGREDIENTS</span>
@@ -535,28 +552,75 @@ export default function NutritionBasket() {
       </section>
 
       {/* 6. LOGISTICS IMPLEMENTATION TIMELINE */}
-      <section className="container" style={{ marginBottom: '80px' }}>
-        <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-          <span style={{ color: 'var(--color-emerald)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>PATIENT SUPPORT PIPELINE</span>
-          <h2 style={{ fontSize: '32px', color: 'var(--text-light)', fontWeight: 800, marginTop: '8px' }}>Logistics & Distribution Timeline</h2>
-        </div>
+      <section style={{ 
+        position: 'relative', 
+        width: '100%', 
+        minHeight: '100vh', 
+        display: 'flex', 
+        flexDirection: 'column',
+        justifyContent: 'center', 
+        alignItems: 'center', 
+        overflow: 'hidden', 
+        padding: '80px 0', 
+        marginBottom: '80px' 
+      }}>
+        {/* Background Video */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            zIndex: 0,
+            pointerEvents: 'none'
+          }}
+        >
+          <source src="Ultra_realistic_cinematic_K_l.mp4" type="video/mp4" />
+        </video>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px' }} className="timeline-grid">
-          <style>{`
-            @media (max-width: 1024px) {
-              .timeline-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 20px !important; }
-            }
-            @media (max-width: 520px) {
-              .timeline-grid { grid-template-columns: 1fr !important; }
-            }
-          `}</style>
-          {milestones.map((m, idx) => (
-            <div key={idx} className="glass-panel" style={{ padding: '30px 24px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-light)' }}>
-              <span style={{ fontSize: '11px', color: 'var(--color-emerald)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{m.phase}</span>
-              <h4 style={{ color: 'var(--text-light)', fontSize: '18px', fontWeight: 700, margin: '8px 0 10px 0' }}>{m.title}</h4>
-              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{m.desc}</p>
-            </div>
-          ))}
+        {/* Subtle dark overlay to maintain readability (12%) */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          backgroundColor: 'rgba(0, 0, 0, 0.12)',
+          zIndex: 1,
+          pointerEvents: 'none'
+        }} />
+
+        {/* Inner container to preserve layout and container class behavior */}
+        <div className="container" style={{ position: 'relative', zIndex: 2, width: '100%' }}>
+          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+            <span style={{ color: 'var(--color-emerald)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>PATIENT SUPPORT PIPELINE</span>
+            <h2 style={{ fontSize: '32px', color: 'var(--text-light)', fontWeight: 800, marginTop: '8px' }}>Logistics & Distribution Timeline</h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px' }} className="timeline-grid">
+            <style>{`
+              @media (max-width: 1024px) {
+                .timeline-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 20px !important; }
+              }
+              @media (max-width: 520px) {
+                .timeline-grid { grid-template-columns: 1fr !important; }
+              }
+            `}</style>
+            {milestones.map((m, idx) => (
+              <div key={idx} className="glass-panel" style={{ padding: '30px 24px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-light)' }}>
+                <span style={{ fontSize: '11px', color: 'var(--color-emerald)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{m.phase}</span>
+                <h4 style={{ color: 'var(--text-light)', fontSize: '18px', fontWeight: 700, margin: '8px 0 10px 0' }}>{m.title}</h4>
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{m.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

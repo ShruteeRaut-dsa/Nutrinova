@@ -7,7 +7,6 @@ const navLinks = [
   { label: 'About',      href: '/about' },
   { label: 'What We Do', href: '/what-we-do' },
   { label: 'Impact',     href: '/impact' },
-  { label: 'Dashboard',  href: '/dashboard' },
   { label: 'Gallery',    href: '/gallery' },
 ]
 

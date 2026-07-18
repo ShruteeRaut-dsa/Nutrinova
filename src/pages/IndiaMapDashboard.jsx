@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
@@ -38,17 +38,25 @@ const injectStyles = () => {
 };
 injectStyles();
 
-export default function IndiaMapDashboard() {
+export default function IndiaMapDashboard({ onSelectOdisha, isNavigatingProp, setIsNavigatingProp }) {
   const navigate = useNavigate();
-  const [selected, setSelected] = useState('Odisha');
-  const [isNavigating, setIsNavigating] = useState(false);
+  const [selected] = useState('Odisha');
+  const [localIsNavigating, setLocalIsNavigating] = useState(false);
+  
+  const isNavigating = isNavigatingProp !== undefined ? isNavigatingProp : localIsNavigating;
+  const setIsNavigating = setIsNavigatingProp !== undefined ? setIsNavigatingProp : setLocalIsNavigating;
+
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
 
   const handleMapSelect = (name) => {
     if (name === 'Odisha') {
       setIsNavigating(true);
       setTimeout(() => {
-        navigate('/odisha');
+        if (onSelectOdisha) {
+          onSelectOdisha();
+        } else {
+          navigate('/odisha');
+        }
       }, 750);
     }
   };

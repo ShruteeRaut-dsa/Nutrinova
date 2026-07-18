@@ -49,7 +49,19 @@ export default function WhatWeDo() {
   ];
 
   return (
-    <section className="section-padding" style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'var(--bg-primary)' }}>
+    <section className="section-padding" style={{
+      position: 'relative',
+      overflow: 'hidden',
+      backgroundImage: 'linear-gradient(rgba(248, 250, 245, 0.08), rgba(248, 250, 245, 0.08)), url("/bg2.png")',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center center',
+      backgroundRepeat: 'no-repeat',
+      backgroundAttachment: 'fixed',
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center'
+    }}>
       {/* Soft Glow overlay */}
       <div className="glow-blur-cyan" style={{ bottom: '10%', left: '40%', opacity: 0.2 }} />
       <div className="glow-blur-emerald" style={{ top: '10%', right: '-10%', opacity: 0.2 }} />

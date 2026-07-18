@@ -328,7 +328,18 @@ export default function AIAnganwadi() {
       </section>
 
       {/* 3. CORE TECHNOLOGY PILLARS */}
-      <section style={{ backgroundColor: 'var(--bg-secondary)', padding: '80px 0', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)', marginBottom: '80px' }}>
+      <section style={{
+        backgroundColor: 'var(--bg-secondary)',
+        backgroundImage: 'linear-gradient(rgba(248, 250, 245, 0.3), rgba(248, 250, 245, 0.3)), url("/bg4.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed',
+        padding: '80px 0',
+        borderTop: '1px solid var(--border-light)',
+        borderBottom: '1px solid var(--border-light)',
+        marginBottom: '80px'
+      }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '50px' }}>
             <span style={{ color: 'var(--color-cyan)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>DIGITAL SANDBOX BLUEPRINT</span>
@@ -540,20 +551,62 @@ export default function AIAnganwadi() {
       </section>
 
       {/* 5. DEVELOPMENT ROADMAP TIMELINE */}
-      <section className="container" style={{ marginBottom: '80px' }}>
-        <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-          <span style={{ color: 'var(--color-cyan)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>DEVELOPMENT PIPELINE</span>
-          <h2 style={{ fontSize: '32px', color: 'var(--text-light)', fontWeight: 800, marginTop: '8px' }}>Project Phase Roadmap</h2>
-        </div>
+      <section style={{
+        position: 'relative',
+        overflow: 'hidden',
+        width: '100%',
+        padding: '80px 0',
+        borderTop: '1px solid var(--border-light)',
+        borderBottom: '1px solid var(--border-light)',
+        marginBottom: '80px'
+      }}>
+        {/* Background Video */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            zIndex: 1
+          }}
+        >
+          <source src="sun.mp4" type="video/mp4" />
+        </video>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }} className="timeline-grid">
-          {roadmap.map((m, idx) => (
-            <div key={idx} className="glass-panel" style={{ padding: '30px 24px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-light)' }}>
-              <span style={{ fontSize: '11px', color: 'var(--color-cyan)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{m.period}</span>
-              <h4 style={{ color: 'var(--text-light)', fontSize: '18px', fontWeight: 700, margin: '8px 0 10px 0' }}>{m.title}</h4>
-              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{m.text}</p>
-            </div>
-          ))}
+        {/* Overlay */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(248, 250, 245, 0.3)',
+          zIndex: 2
+        }} />
+
+        {/* Content Wrapper */}
+        <div className="container" style={{ position: 'relative', zIndex: 3 }}>
+          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+            <span style={{ color: 'var(--color-cyan)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>DEVELOPMENT PIPELINE</span>
+            <h2 style={{ fontSize: '32px', color: 'var(--text-light)', fontWeight: 800, marginTop: '8px' }}>Project Phase Roadmap</h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }} className="timeline-grid">
+            {roadmap.map((m, idx) => (
+              <div key={idx} className="glass-panel" style={{ padding: '30px 24px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-light)' }}>
+                <span style={{ fontSize: '11px', color: 'var(--color-cyan)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{m.period}</span>
+                <h4 style={{ color: 'var(--text-light)', fontSize: '18px', fontWeight: 700, margin: '8px 0 10px 0' }}>{m.title}</h4>
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{m.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

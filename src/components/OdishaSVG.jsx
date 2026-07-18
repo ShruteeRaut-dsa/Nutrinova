@@ -256,16 +256,21 @@ export default function OdishaSVG({ selectedDistrict, hoveredDistrict, onSelectD
     >
       <g>
         {districtsData.map((dist) => {
+          // Distinct colors for each interactive district
+          const districtColors = {
+            Balangir: '#22c55e',      // Green
+            Kendujhar: '#fbbf24',     // Yellow
+            Kalahandi: '#c084fc'      // Lavender
+          };
+
           const isInteractive = interactiveDistricts.includes(dist.name);
           const isSelected = isInteractive && selectedDistrict === dist.name;
           const isHovered = isInteractive && hoveredDistrict === dist.name;
           
-          let fill = '#1e293b'; // default dark slate
-          if (isSelected) {
-            fill = '#10b981'; // selected green
-          } else if (isHovered) {
-            fill = '#3b82f6'; // hovered light blue
-          }
+          const fill = isInteractive ? districtColors[dist.name] : '#1e293b';
+          const stroke = isInteractive ? districtColors[dist.name] : '#0f172a';
+          const strokeWidth = isInteractive ? (isHovered || isSelected ? '2.5' : '1.5') : '1.5';
+          const filter = isInteractive && (isHovered || isSelected) ? `drop-shadow(0 0 6px ${districtColors[dist.name]})` : 'none';
 
           const displayName = dist.name === 'Kendujhar' ? 'Keonjhar' : dist.name;
 
@@ -274,11 +279,15 @@ export default function OdishaSVG({ selectedDistrict, hoveredDistrict, onSelectD
               key={dist.name}
               d={dist.d}
               fill={fill}
-              stroke="#0f172a"
-              strokeWidth="1.5"
+              stroke={stroke}
+              strokeWidth={strokeWidth}
+              filter={filter}
               style={{ 
                 cursor: isInteractive ? 'pointer' : 'default', 
-                transition: 'fill 0.2s ease, stroke 0.2s ease' 
+                transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+                transformOrigin: `${dist.centroid.x}px ${dist.centroid.y}px`,
+                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                zIndex: isHovered ? 10 : 1
               }}
               onClick={() => isInteractive && onSelectDistrict(dist.name)}
               onMouseEnter={() => isInteractive && onHoverDistrict(dist.name)}

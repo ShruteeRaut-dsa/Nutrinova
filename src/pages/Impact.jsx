@@ -34,25 +34,34 @@ export default function Impact() {
       {/* Header Banner */}
       <section style={{
         position: 'relative',
-        padding: '120px 0 60px 0',
-        background: 'linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%)',
+        padding: '120px 0',
+        backgroundImage: 'linear-gradient(rgba(10, 25, 12, 0.09), rgba(10, 25, 12, 0.09)), url("/reach_background.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed',
+        minHeight: '100vh',
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         overflow: 'hidden',
         textAlign: 'center'
       }}>
         <div className="glow-blur-emerald" style={{ top: '-10%', left: '30%', opacity: 0.18 }} />
         <div className="container">
-          <span style={{ color: 'var(--color-emerald)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>IMPACT & REPORTING</span>
-          <h1 style={{ fontSize: 'clamp(32px, 5vw, 54px)', fontWeight: 800, color: 'var(--text-light)', marginTop: '8px' }}>
-            Our Real-World <span className="gradient-text">Reach</span>
+          <span style={{ color: '#facc15', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em' }}>IMPACT & REPORTING</span>
+          <h1 style={{ fontSize: 'clamp(32px, 5vw, 54px)', fontWeight: 800, color: '#ffffff', marginTop: '8px' }}>
+            Our Real-World <span style={{ background: 'linear-gradient(135deg, #facc15 0%, #fbbf24 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Reach</span>
           </h1>
-          <p style={{ maxWidth: '700px', margin: '16px auto 0 auto', fontSize: '18px', color: 'var(--text-secondary)' }}>
+          <p style={{ maxWidth: '700px', margin: '16px auto 0 auto', fontSize: '18px', color: '#ffffff' }}>
             Verifiable growth and development indices driven by transparent technology frameworks.
           </p>
         </div>
       </section>
 
       {/* KPI Cards Grid */}
-      <section className="container" style={{ marginBottom: '40px' }}>
+      <section className="container" style={{ marginTop: '100px', marginBottom: '40px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px' }} className="kpi-grid">
           <style>{`
             @media (max-width: 1024px) {
